@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { QcReleaseAttestation } from './QcReleaseAttestation.js';
+import type { FillFinishBatch } from './FillFinishBatch.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,6 +17,7 @@ import type {
 
 export namespace SettlementIntent {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'counterpartyName'
     | 'createdAt'
     | 'egressPermitted'
@@ -24,17 +25,24 @@ export namespace SettlementIntent {
     | 'executionMode'
     | 'governanceStatus'
     | 'intentDate'
-    | 'intentId'
-    | 'isSettled'
+    | 'isExecuted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'settlementAmount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly qcAttestation: $SingleLinkAccessor<QcReleaseAttestation>;
+    readonly fillFinishBatches: FillFinishBatch.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +88,21 @@ export namespace SettlementIntent {
     /**
      *   property status: active
      *
-     *   display name: 'IntentId'
+     *   display name: 'IsExecuted'
      */
-    readonly intentId: $PropType['string'] | undefined;
+    readonly isExecuted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsSettled'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSettled: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface SettlementIntent extends $ObjectTypeDefinition {
     strictProps: SettlementIntent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SettlementIntent';
-    description: 'Tracks a settlement intent record for inter-actor pharmaceutical supply chain transactions.';
+    description: 'Represents a financial settlement intent for a completed pharmaceutical supply chain transaction.';
     displayName: 'Settlement Intent';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface SettlementIntent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      qcAttestation: $ObjectMetadata.Link<QcReleaseAttestation, false>;
+      fillFinishBatches: $ObjectMetadata.Link<FillFinishBatch, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +223,21 @@ export interface SettlementIntent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntentId'
+       *   display name: 'IsExecuted'
        */
-      intentId: $PropertyDef<'string', 'nullable', 'single'>;
+      isExecuted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsSettled'
+       *   display name: 'OntologyVerificationState'
        */
-      isSettled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

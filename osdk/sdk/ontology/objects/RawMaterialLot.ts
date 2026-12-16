@@ -17,15 +17,18 @@ import type {
 
 export namespace RawMaterialLot {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeDate'
+    | 'isReleased'
     | 'lotNumber'
-    | 'qcPassed'
+    | 'ontologyVerificationState'
     | 'quantityGrams'
+    | 'receivedDate'
+    | 'repositoryAnchorId'
     | 'supplierName'
     | 'updatedAt'
     | 'validationDigest';
@@ -35,6 +38,12 @@ export namespace RawMaterialLot {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +77,9 @@ export namespace RawMaterialLot {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeDate'
+     *   display name: 'IsReleased'
      */
-    readonly intakeDate: $PropType['timestamp'] | undefined;
+    readonly isReleased: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +89,27 @@ export namespace RawMaterialLot {
     /**
      *   property status: active
      *
-     *   display name: 'QcPassed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly qcPassed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'QuantityGrams'
      */
     readonly quantityGrams: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReceivedDate'
+     */
+    readonly receivedDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface RawMaterialLot extends $ObjectTypeDefinition {
     strictProps: RawMaterialLot.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RawMaterialLot';
-    description: 'Tracks a single lot of raw material through intake, testing, and release into the synthesis pipeline.';
+    description: 'Tracks a single lot of raw material or API precursor through receipt, testing, and release for synthesis.';
     displayName: 'Raw Material Lot';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface RawMaterialLot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       synthesisRecords: $ObjectMetadata.Link<ApiSynthesisRecord, false>;
@@ -158,6 +179,12 @@ export interface RawMaterialLot extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +218,9 @@ export interface RawMaterialLot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeDate'
+       *   display name: 'IsReleased'
        */
-      intakeDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isReleased: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +230,27 @@ export interface RawMaterialLot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'QcPassed'
+       *   display name: 'OntologyVerificationState'
        */
-      qcPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'QuantityGrams'
        */
       quantityGrams: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReceivedDate'
+       */
+      receivedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

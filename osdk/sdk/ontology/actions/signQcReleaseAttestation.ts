@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace signQcReleaseAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestationId: {
-      displayName: 'AttestationId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,26 +47,38 @@ export namespace signQcReleaseAttestation {
       nullable: false;
       type: 'string';
     };
-    passed: {
-      displayName: 'Passed';
+    isSigned: {
+      displayName: 'IsSigned';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    shelfLifeMonths: {
-      displayName: 'ShelfLifeMonths';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    testDate: {
-      displayName: 'TestDate';
+    releaseDecision: {
+      displayName: 'ReleaseDecision';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    signedDate: {
+      displayName: 'SignedDate';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    testerName: {
-      displayName: 'TesterName';
+    testResultSummary: {
+      displayName: 'TestResultSummary';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,10 +98,10 @@ export namespace signQcReleaseAttestation {
   };
 
   /**
-   * Applies a formal QC release signature to an attestation record.
+   * Formally signs a QC release attestation, recording the signedDate and setting isSigned to true.
    */
   export interface Params {
-    readonly attestationId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +113,17 @@ export namespace signQcReleaseAttestation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly passed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isSigned?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly shelfLifeMonths?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly testDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly releaseDecision: ActionParam.PrimitiveType<'string'>;
 
-    readonly testerName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly signedDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly testResultSummary: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace signQcReleaseAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Applies a formal QC release signature to an attestation record.
+     * Formally signs a QC release attestation, recording the signedDate and setting isSigned to true.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: signQcReleaseAttestation.Params,
@@ -132,29 +148,31 @@ export namespace signQcReleaseAttestation {
 }
 
 /**
- * Applies a formal QC release signature to an attestation record.
+ * Formally signs a QC release attestation, recording the signedDate and setting isSigned to true.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} attestationId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [passed]
- * @param {ActionParam.PrimitiveType<"integer">} [shelfLifeMonths]
- * @param {ActionParam.PrimitiveType<"timestamp">} testDate
- * @param {ActionParam.PrimitiveType<"string">} testerName
+ * @param {ActionParam.PrimitiveType<"boolean">} [isSigned]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} releaseDecision
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} signedDate
+ * @param {ActionParam.PrimitiveType<"string">} testResultSummary
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface signQcReleaseAttestation extends ActionDefinition<signQcReleaseAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'signQcReleaseAttestation';
-    description: 'Applies a formal QC release signature to an attestation record.';
+    description: 'Formally signs a QC release attestation, recording the signedDate and setting isSigned to true.';
     displayName: 'Sign QC Release Attestation';
     modifiedEntities: {
       QcReleaseAttestation: {

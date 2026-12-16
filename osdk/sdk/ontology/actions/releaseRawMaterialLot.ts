@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace releaseRawMaterialLot {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +47,11 @@ export namespace releaseRawMaterialLot {
       nullable: false;
       type: 'string';
     };
-    intakeDate: {
-      displayName: 'IntakeDate';
+    isReleased: {
+      displayName: 'IsReleased';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
     };
     lotNumber: {
       displayName: 'LotNumber';
@@ -53,17 +59,29 @@ export namespace releaseRawMaterialLot {
       nullable: false;
       type: 'string';
     };
-    qcPassed: {
-      displayName: 'QcPassed';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     quantityGrams: {
       displayName: 'QuantityGrams';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    receivedDate: {
+      displayName: 'ReceivedDate';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     supplierName: {
       displayName: 'SupplierName';
@@ -86,9 +104,11 @@ export namespace releaseRawMaterialLot {
   };
 
   /**
-   * Releases a raw material lot from incoming QC into available inventory for synthesis.
+   * Releases a raw material lot for synthesis use after QC verification, setting isReleased to true.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,13 +119,17 @@ export namespace releaseRawMaterialLot {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly intakeDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isReleased?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly lotNumber: ActionParam.PrimitiveType<'string'>;
 
-    readonly qcPassed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly quantityGrams: ActionParam.PrimitiveType<'double'>;
+
+    readonly receivedDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly supplierName: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace releaseRawMaterialLot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Releases a raw material lot from incoming QC into available inventory for synthesis.
+     * Releases a raw material lot for synthesis use after QC verification, setting isReleased to true.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: releaseRawMaterialLot.Params,
@@ -132,21 +156,24 @@ export namespace releaseRawMaterialLot {
 }
 
 /**
- * Releases a raw material lot from incoming QC into available inventory for synthesis.
+ * Releases a raw material lot for synthesis use after QC verification, setting isReleased to true.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [intakeDate]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isReleased]
  * @param {ActionParam.PrimitiveType<"string">} lotNumber
- * @param {ActionParam.PrimitiveType<"boolean">} [qcPassed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} quantityGrams
+ * @param {ActionParam.PrimitiveType<"timestamp">} [receivedDate]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} supplierName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace releaseRawMaterialLot {
 export interface releaseRawMaterialLot extends ActionDefinition<releaseRawMaterialLot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'releaseRawMaterialLot';
-    description: 'Releases a raw material lot from incoming QC into available inventory for synthesis.';
+    description: 'Releases a raw material lot for synthesis use after QC verification, setting isReleased to true.';
     displayName: 'Release Raw Material Lot';
     modifiedEntities: {
       RawMaterialLot: {

@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FillFinishBatch } from './FillFinishBatch.js';
-import type { SettlementIntent } from './SettlementIntent.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +17,32 @@ import type {
 
 export namespace QcReleaseAttestation {
   export type PropertyKeys =
-    | 'attestationId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'passed'
-    | 'shelfLifeMonths'
-    | 'testDate'
-    | 'testerName'
+    | 'isSigned'
+    | 'ontologyVerificationState'
+    | 'releaseDecision'
+    | 'repositoryAnchorId'
+    | 'signedDate'
+    | 'testResultSummary'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly fillFinishBatch: $SingleLinkAccessor<FillFinishBatch>;
-    readonly settlementIntents: SettlementIntent.ObjectSet;
+    readonly fillFinishBatches: FillFinishBatch.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestationId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +76,39 @@ export namespace QcReleaseAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'Passed'
+     *   display name: 'IsSigned'
      */
-    readonly passed: $PropType['boolean'] | undefined;
+    readonly isSigned: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShelfLifeMonths'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shelfLifeMonths: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestDate'
+     *   display name: 'ReleaseDecision'
      */
-    readonly testDate: $PropType['timestamp'] | undefined;
+    readonly releaseDecision: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TesterName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly testerName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignedDate'
+     */
+    readonly signedDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TestResultSummary'
+     */
+    readonly testResultSummary: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +151,7 @@ export interface QcReleaseAttestation extends $ObjectTypeDefinition {
     strictProps: QcReleaseAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'QcReleaseAttestation';
-    description: 'Quality control release attestation certifying that a fill-finish batch meets pharmaceutical specifications.';
+    description: 'Quality control release attestation for a fill-finish batch or raw material lot, documenting test results and release decision.';
     displayName: 'QC Release Attestation';
     icon: {
       type: 'blueprint';
@@ -148,14 +160,13 @@ export interface QcReleaseAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fillFinishBatch: $ObjectMetadata.Link<FillFinishBatch, false>;
-      settlementIntents: $ObjectMetadata.Link<SettlementIntent, true>;
+      fillFinishBatches: $ObjectMetadata.Link<FillFinishBatch, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +175,9 @@ export interface QcReleaseAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationId'
+       *   display name: 'CanonicalTargetId'
        */
-      attestationId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +211,39 @@ export interface QcReleaseAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Passed'
+       *   display name: 'IsSigned'
        */
-      passed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isSigned: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShelfLifeMonths'
+       *   display name: 'OntologyVerificationState'
        */
-      shelfLifeMonths: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestDate'
+       *   display name: 'ReleaseDecision'
        */
-      testDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      releaseDecision: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TesterName'
+       *   display name: 'RepositoryAnchorId'
        */
-      testerName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignedDate'
+       */
+      signedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TestResultSummary'
+       */
+      testResultSummary: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
