@@ -17,30 +17,32 @@ import type {
 
 export namespace AdverseEventReport {
   export type PropertyKeys =
-    | 'affectedLotCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'eventSeverity'
+    | 'eventDescription'
     | 'executionMode'
     | 'governanceStatus'
     | 'isResolved'
-    | 'reportDate'
-    | 'reportId'
+    | 'ontologyVerificationState'
+    | 'reportedDate'
+    | 'repositoryAnchorId'
+    | 'severityLevel'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly fillFinishBatch: $SingleLinkAccessor<FillFinishBatch>;
+    readonly fillFinishBatches: FillFinishBatch.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AffectedLotCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly affectedLotCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,9 +64,9 @@ export namespace AdverseEventReport {
     /**
      *   property status: active
      *
-     *   display name: 'EventSeverity'
+     *   display name: 'EventDescription'
      */
-    readonly eventSeverity: $PropType['string'] | undefined;
+    readonly eventDescription: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +88,27 @@ export namespace AdverseEventReport {
     /**
      *   property status: active
      *
-     *   display name: 'ReportDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reportDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportId'
+     *   display name: 'ReportedDate'
      */
-    readonly reportId: $PropType['string'] | undefined;
+    readonly reportedDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeverityLevel'
+     */
+    readonly severityLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface AdverseEventReport extends $ObjectTypeDefinition {
     strictProps: AdverseEventReport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AdverseEventReport';
-    description: 'Records an adverse event associated with a pharmaceutical product lot for regulatory and safety tracking.';
+    description: 'Tracks reported adverse events associated with a pharmaceutical product or batch.';
     displayName: 'Adverse Event Report';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface AdverseEventReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fillFinishBatch: $ObjectMetadata.Link<FillFinishBatch, false>;
+      fillFinishBatches: $ObjectMetadata.Link<FillFinishBatch, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,9 @@ export interface AdverseEventReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AffectedLotCount'
+       *   display name: 'CanonicalTargetId'
        */
-      affectedLotCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +199,9 @@ export interface AdverseEventReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EventSeverity'
+       *   display name: 'EventDescription'
        */
-      eventSeverity: $PropertyDef<'string', 'nullable', 'single'>;
+      eventDescription: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +223,27 @@ export interface AdverseEventReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReportDate'
+       *   display name: 'OntologyVerificationState'
        */
-      reportDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportId'
+       *   display name: 'ReportedDate'
        */
-      reportId: $PropertyDef<'string', 'nullable', 'single'>;
+      reportedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeverityLevel'
+       */
+      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

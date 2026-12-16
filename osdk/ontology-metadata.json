@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-synthesis-record": {
       "apiName": "approve-synthesis-record",
-      "description": "Marks an API synthesis record as approved for downstream fill-finish processing.",
+      "description": "Approves an API synthesis record for downstream fill-finish use, setting isApproved to true.",
       "displayName": "Approve Synthesis Record",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "compoundCode": {
           "dataType": {
             "type": "string"
@@ -26,15 +35,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "dosageForm": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DosageForm",
           "required": true,
           "typeClasses": []
         },
@@ -127,12 +127,30 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "purityPercent": {
           "dataType": {
             "type": "double"
           },
           "description": "",
           "displayName": "PurityPercent",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -178,7 +196,7 @@
     },
     "certify-fill-finish-batch": {
       "apiName": "certify-fill-finish-batch",
-      "description": "Initiates QC certification for a completed fill-finish batch.",
+      "description": "Certifies a fill-finish batch as complete and ready for QC review, setting isCertified to true.",
       "displayName": "Certify Fill-Finish Batch",
       "operations": [
         {
@@ -196,13 +214,13 @@
           "required": true,
           "typeClasses": []
         },
-        "containerType": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ContainerType",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -211,6 +229,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "dosageForm": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DosageForm",
           "required": true,
           "typeClasses": []
         },
@@ -312,12 +339,30 @@
             }
           }
         },
-        "isSterile": {
+        "isCertified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsSterile",
+          "displayName": "IsCertified",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -345,7 +390,7 @@
     },
     "execute-settlement-intent": {
       "apiName": "execute-settlement-intent",
-      "description": "Executes a pending settlement intent for a pharmaceutical supply chain transaction.",
+      "description": "Executes a settlement intent for a completed supply chain transaction, setting isExecuted to true.",
       "displayName": "Execute Settlement Intent",
       "operations": [
         {
@@ -354,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "counterpartyName": {
           "dataType": {
             "type": "string"
@@ -458,24 +512,33 @@
           },
           "description": "",
           "displayName": "IntentDate",
-          "required": false,
-          "typeClasses": []
-        },
-        "intentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IntentId",
           "required": true,
           "typeClasses": []
         },
-        "isSettled": {
+        "isExecuted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsSettled",
+          "displayName": "IsExecuted",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -512,7 +575,7 @@
     },
     "release-raw-material-lot": {
       "apiName": "release-raw-material-lot",
-      "description": "Releases a raw material lot from incoming QC into available inventory for synthesis.",
+      "description": "Releases a raw material lot for synthesis use after QC verification, setting isReleased to true.",
       "displayName": "Release Raw Material Lot",
       "operations": [
         {
@@ -521,6 +584,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -610,12 +682,12 @@
             }
           }
         },
-        "intakeDate": {
+        "isReleased": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "IntakeDate",
+          "displayName": "IsReleased",
           "required": false,
           "typeClasses": []
         },
@@ -628,12 +700,12 @@
           "required": true,
           "typeClasses": []
         },
-        "qcPassed": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "QcPassed",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -644,6 +716,24 @@
           "description": "",
           "displayName": "QuantityGrams",
           "required": true,
+          "typeClasses": []
+        },
+        "receivedDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReceivedDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "supplierName": {
@@ -679,7 +769,7 @@
     },
     "resolve-adverse-event": {
       "apiName": "resolve-adverse-event",
-      "description": "Marks an adverse event report as resolved after corrective action completion.",
+      "description": "Marks an adverse event report as resolved after investigation and corrective action completion.",
       "displayName": "Resolve Adverse Event",
       "operations": [
         {
@@ -688,12 +778,12 @@
         }
       ],
       "parameters": {
-        "affectedLotCount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AffectedLotCount",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -724,12 +814,12 @@
           "required": true,
           "typeClasses": []
         },
-        "eventSeverity": {
+        "eventDescription": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EventSeverity",
+          "displayName": "EventDescription",
           "required": true,
           "typeClasses": []
         },
@@ -804,21 +894,39 @@
           "required": false,
           "typeClasses": []
         },
-        "reportDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ReportDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "reportId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReportId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportedDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReportedDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "severityLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SeverityLevel",
           "required": true,
           "typeClasses": []
         },
@@ -846,7 +954,7 @@
     },
     "sign-qc-release-attestation": {
       "apiName": "sign-qc-release-attestation",
-      "description": "Applies a formal QC release signature to an attestation record.",
+      "description": "Formally signs a QC release attestation, recording the signedDate and setting isSigned to true.",
       "displayName": "Sign QC Release Attestation",
       "operations": [
         {
@@ -855,13 +963,13 @@
         }
       ],
       "parameters": {
-        "attestationId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AttestationId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -953,39 +1061,57 @@
             }
           }
         },
-        "passed": {
+        "isSigned": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "Passed",
+          "displayName": "IsSigned",
           "required": false,
           "typeClasses": []
         },
-        "shelfLifeMonths": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ShelfLifeMonths",
-          "required": false,
-          "typeClasses": []
-        },
-        "testDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "TestDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "testerName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TesterName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "releaseDecision": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReleaseDecision",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "signedDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SignedDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "testResultSummary": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TestResultSummary",
           "required": true,
           "typeClasses": []
         },
@@ -1014,117 +1140,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-yakushi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AdverseEventReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1133,11 +1251,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "fillFinishBatch",
-          "cardinality": "ONE",
-          "displayName": "fillFinishBatch",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FillFinishBatch.fill-batch-subject-to-adverse-event.AdverseEventReport",
+          "apiName": "fillFinishBatches",
+          "cardinality": "MANY",
+          "displayName": "fillFinishBatches",
+          "linkTypeRid": "ri.AdverseEventReport.adverse-event-linked-to-batch.FillFinishBatch",
           "objectTypeApiName": "FillFinishBatch",
           "status": "ACTIVE"
         }
@@ -1146,7 +1263,7 @@
         "aliases": [],
         "apiName": "AdverseEventReport",
         "datasources": [],
-        "description": "Records an adverse event associated with a pharmaceutical product lot for regulatory and safety tracking.",
+        "description": "Tracks reported adverse events associated with a pharmaceutical product or batch.",
         "displayName": "Adverse Event Report",
         "icon": {
           "color": "#2D72D2",
@@ -1156,12 +1273,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "affectedLotCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "AffectedLotCount",
-            "rid": "ri.AdverseEventReport.affectedLotCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AdverseEventReport.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1204,12 +1321,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "eventSeverity": {
+          "eventDescription": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "EventSeverity",
-            "rid": "ri.AdverseEventReport.eventSeverity",
+            "displayName": "EventDescription",
+            "rid": "ri.AdverseEventReport.eventDescription",
             "status": {
               "type": "active"
             },
@@ -1252,24 +1369,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportDate": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ReportDate",
-            "rid": "ri.AdverseEventReport.reportDate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AdverseEventReport.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reportId": {
+          "reportedDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReportedDate",
+            "rid": "ri.AdverseEventReport.reportedDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReportId",
-            "rid": "ri.AdverseEventReport.reportId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AdverseEventReport.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severityLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SeverityLevel",
+            "rid": "ri.AdverseEventReport.severityLevel",
             "status": {
               "type": "active"
             },
@@ -1310,7 +1451,7 @@
     "ApiSynthesisRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1328,10 +1469,29 @@
         },
         {
           "apiName": "fillFinishBatches",
-          "cardinality": "MANY",
+          "cardinality": "ONE",
           "displayName": "fillFinishBatches",
-          "linkTypeRid": "ri.ApiSynthesisRecord.synthesis-produces-fill-batch.FillFinishBatch",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.FillFinishBatch.fill-finish-uses-synthesis.ApiSynthesisRecord",
           "objectTypeApiName": "FillFinishBatch",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yakushi-pharma-rd-to-repository-anchor.ApiSynthesisRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yakushi-pharma-rd-to-canonical-parent.ApiSynthesisRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1339,7 +1499,7 @@
         "aliases": [],
         "apiName": "ApiSynthesisRecord",
         "datasources": [],
-        "description": "Represents a single active pharmaceutical ingredient (API) synthesis run tracked through the yakushi R&D pipeline.",
+        "description": "Represents a single API synthesis run for a compound in the Yakushi catalog, tracking reagent inputs, yield, and purity.",
         "displayName": "API Synthesis Record",
         "icon": {
           "color": "#2D72D2",
@@ -1349,6 +1509,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ApiSynthesisRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "compoundCode": {
             "dataType": {
               "type": "string"
@@ -1367,18 +1539,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.ApiSynthesisRecord.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dosageForm": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DosageForm",
-            "rid": "ri.ApiSynthesisRecord.dosageForm",
             "status": {
               "type": "active"
             },
@@ -1445,12 +1605,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ApiSynthesisRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "purityPercent": {
             "dataType": {
               "type": "double"
             },
             "displayName": "PurityPercent",
             "rid": "ri.ApiSynthesisRecord.purityPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ApiSynthesisRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1515,7 +1699,7 @@
     "FillFinishBatch": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1524,28 +1708,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "synthesisRecord",
-          "cardinality": "ONE",
-          "displayName": "synthesisRecord",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ApiSynthesisRecord.synthesis-produces-fill-batch.FillFinishBatch",
+          "apiName": "apiSynthesisRecords",
+          "cardinality": "MANY",
+          "displayName": "apiSynthesisRecords",
+          "linkTypeRid": "ri.FillFinishBatch.fill-finish-uses-synthesis.ApiSynthesisRecord",
           "objectTypeApiName": "ApiSynthesisRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "qcAttestations",
-          "cardinality": "MANY",
-          "displayName": "qcAttestations",
-          "linkTypeRid": "ri.FillFinishBatch.fill-batch-certified-by-qc.QcReleaseAttestation",
+          "apiName": "qcReleaseAttestations",
+          "cardinality": "ONE",
+          "displayName": "qcReleaseAttestations",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.QcReleaseAttestation.qc-attests-to-batch.FillFinishBatch",
           "objectTypeApiName": "QcReleaseAttestation",
           "status": "ACTIVE"
         },
         {
           "apiName": "adverseEventReports",
-          "cardinality": "MANY",
+          "cardinality": "ONE",
           "displayName": "adverseEventReports",
-          "linkTypeRid": "ri.FillFinishBatch.fill-batch-subject-to-adverse-event.AdverseEventReport",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AdverseEventReport.adverse-event-linked-to-batch.FillFinishBatch",
           "objectTypeApiName": "AdverseEventReport",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "settlementIntents",
+          "cardinality": "ONE",
+          "displayName": "settlementIntents",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SettlementIntent.settlement-covers-batch.FillFinishBatch",
+          "objectTypeApiName": "SettlementIntent",
           "status": "ACTIVE"
         }
       ],
@@ -1553,7 +1747,7 @@
         "aliases": [],
         "apiName": "FillFinishBatch",
         "datasources": [],
-        "description": "Represents a sterile fill-finish batch produced from a completed API synthesis record.",
+        "description": "Represents a sterile fill-finish batch produced from a released API synthesis record.",
         "displayName": "Fill-Finish Batch",
         "icon": {
           "color": "#2D72D2",
@@ -1575,12 +1769,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "containerType": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ContainerType",
-            "rid": "ri.FillFinishBatch.containerType",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FillFinishBatch.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1593,6 +1787,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.FillFinishBatch.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dosageForm": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DosageForm",
+            "rid": "ri.FillFinishBatch.dosageForm",
             "status": {
               "type": "active"
             },
@@ -1671,12 +1877,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSterile": {
+          "isCertified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsSterile",
-            "rid": "ri.FillFinishBatch.isSterile",
+            "displayName": "IsCertified",
+            "rid": "ri.FillFinishBatch.isCertified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FillFinishBatch.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FillFinishBatch.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1717,7 +1947,7 @@
     "QcReleaseAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1726,20 +1956,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "fillFinishBatch",
-          "cardinality": "ONE",
-          "displayName": "fillFinishBatch",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FillFinishBatch.fill-batch-certified-by-qc.QcReleaseAttestation",
-          "objectTypeApiName": "FillFinishBatch",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "settlementIntents",
+          "apiName": "fillFinishBatches",
           "cardinality": "MANY",
-          "displayName": "settlementIntents",
-          "linkTypeRid": "ri.QcReleaseAttestation.qc-attestation-triggers-settlement.SettlementIntent",
-          "objectTypeApiName": "SettlementIntent",
+          "displayName": "fillFinishBatches",
+          "linkTypeRid": "ri.QcReleaseAttestation.qc-attests-to-batch.FillFinishBatch",
+          "objectTypeApiName": "FillFinishBatch",
           "status": "ACTIVE"
         }
       ],
@@ -1747,7 +1968,7 @@
         "aliases": [],
         "apiName": "QcReleaseAttestation",
         "datasources": [],
-        "description": "Quality control release attestation certifying that a fill-finish batch meets pharmaceutical specifications.",
+        "description": "Quality control release attestation for a fill-finish batch or raw material lot, documenting test results and release decision.",
         "displayName": "QC Release Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1757,12 +1978,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attestationId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AttestationId",
-            "rid": "ri.QcReleaseAttestation.attestationId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.QcReleaseAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1829,48 +2050,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "passed": {
+          "isSigned": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "Passed",
-            "rid": "ri.QcReleaseAttestation.passed",
+            "displayName": "IsSigned",
+            "rid": "ri.QcReleaseAttestation.isSigned",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shelfLifeMonths": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ShelfLifeMonths",
-            "rid": "ri.QcReleaseAttestation.shelfLifeMonths",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "testDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "TestDate",
-            "rid": "ri.QcReleaseAttestation.testDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "testerName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TesterName",
-            "rid": "ri.QcReleaseAttestation.testerName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.QcReleaseAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "releaseDecision": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReleaseDecision",
+            "rid": "ri.QcReleaseAttestation.releaseDecision",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.QcReleaseAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signedDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SignedDate",
+            "rid": "ri.QcReleaseAttestation.signedDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "testResultSummary": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TestResultSummary",
+            "rid": "ri.QcReleaseAttestation.testResultSummary",
             "status": {
               "type": "active"
             },
@@ -1911,7 +2156,7 @@
     "RawMaterialLot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1933,7 +2178,7 @@
         "aliases": [],
         "apiName": "RawMaterialLot",
         "datasources": [],
-        "description": "Tracks a single lot of raw material through intake, testing, and release into the synthesis pipeline.",
+        "description": "Tracks a single lot of raw material or API precursor through receipt, testing, and release for synthesis.",
         "displayName": "Raw Material Lot",
         "icon": {
           "color": "#2D72D2",
@@ -1943,6 +2188,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RawMaterialLot.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2003,12 +2260,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "intakeDate": {
+          "isReleased": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "IntakeDate",
-            "rid": "ri.RawMaterialLot.intakeDate",
+            "displayName": "IsReleased",
+            "rid": "ri.RawMaterialLot.isReleased",
             "status": {
               "type": "active"
             },
@@ -2027,12 +2284,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "qcPassed": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "QcPassed",
-            "rid": "ri.RawMaterialLot.qcPassed",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RawMaterialLot.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2045,6 +2302,30 @@
             },
             "displayName": "QuantityGrams",
             "rid": "ri.RawMaterialLot.quantityGrams",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "receivedDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReceivedDate",
+            "rid": "ri.RawMaterialLot.receivedDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RawMaterialLot.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2097,7 +2378,7 @@
     "SettlementIntent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2106,12 +2387,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "qcAttestation",
-          "cardinality": "ONE",
-          "displayName": "qcAttestation",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.QcReleaseAttestation.qc-attestation-triggers-settlement.SettlementIntent",
-          "objectTypeApiName": "QcReleaseAttestation",
+          "apiName": "fillFinishBatches",
+          "cardinality": "MANY",
+          "displayName": "fillFinishBatches",
+          "linkTypeRid": "ri.SettlementIntent.settlement-covers-batch.FillFinishBatch",
+          "objectTypeApiName": "FillFinishBatch",
           "status": "ACTIVE"
         }
       ],
@@ -2119,7 +2399,7 @@
         "aliases": [],
         "apiName": "SettlementIntent",
         "datasources": [],
-        "description": "Tracks a settlement intent record for inter-actor pharmaceutical supply chain transactions.",
+        "description": "Represents a financial settlement intent for a completed pharmaceutical supply chain transaction.",
         "displayName": "Settlement Intent",
         "icon": {
           "color": "#2D72D2",
@@ -2129,6 +2409,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SettlementIntent.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "counterpartyName": {
             "dataType": {
               "type": "string"
@@ -2213,24 +2505,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "intentId": {
+          "isExecuted": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "IntentId",
-            "rid": "ri.SettlementIntent.intentId",
+            "displayName": "IsExecuted",
+            "rid": "ri.SettlementIntent.isExecuted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSettled": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsSettled",
-            "rid": "ri.SettlementIntent.isSettled",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SettlementIntent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SettlementIntent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2279,54 +2583,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yakushiPharmaRdGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "yakushiPharmaRdGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yakushi-pharma-rd-to-repository-anchor.ApiSynthesisRecord",
+          "objectTypeApiName": "ApiSynthesisRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yakushiPharmaRdDomainItems",
+          "cardinality": "MANY",
+          "displayName": "yakushiPharmaRdDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yakushi-pharma-rd-to-canonical-parent.ApiSynthesisRecord",
+          "objectTypeApiName": "ApiSynthesisRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiYakushi",
-    "description": "Tier-B domain ontology for pharmaceutical R&D covering API synthesis, sterile fill-finish, QC release, supply chain, and settlement attestation workflows.",
+    "description": "Governed ontology for pharmaceutical R&D covering API synthesis, raw material lots, fill-finish batches, QC release attestations, adverse event reports, and settlement intents.",
     "displayName": "Yakushi Pharmaceutical R&D Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yakushi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

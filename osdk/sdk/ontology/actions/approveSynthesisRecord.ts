@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveSynthesisRecord {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     compoundCode: {
       displayName: 'CompoundCode';
       multiplicity: false;
@@ -22,12 +28,6 @@ export namespace approveSynthesisRecord {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    dosageForm: {
-      displayName: 'DosageForm';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,11 +59,23 @@ export namespace approveSynthesisRecord {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     purityPercent: {
       displayName: 'PurityPercent';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     synthesisDate: {
       displayName: 'SynthesisDate';
@@ -92,14 +104,14 @@ export namespace approveSynthesisRecord {
   };
 
   /**
-   * Marks an API synthesis record as approved for downstream fill-finish processing.
+   * Approves an API synthesis record for downstream fill-finish use, setting isApproved to true.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly compoundCode: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly dosageForm: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -111,7 +123,11 @@ export namespace approveSynthesisRecord {
 
     readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly purityPercent?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly purityPercent: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly synthesisDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace approveSynthesisRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks an API synthesis record as approved for downstream fill-finish processing.
+     * Approves an API synthesis record for downstream fill-finish use, setting isApproved to true.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveSynthesisRecord.Params,
@@ -140,21 +156,23 @@ export namespace approveSynthesisRecord {
 }
 
 /**
- * Marks an API synthesis record as approved for downstream fill-finish processing.
+ * Approves an API synthesis record for downstream fill-finish use, setting isApproved to true.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} compoundCode
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} dosageForm
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"double">} [purityPercent]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} purityPercent
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [synthesisDate]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +181,7 @@ export namespace approveSynthesisRecord {
 export interface approveSynthesisRecord extends ActionDefinition<approveSynthesisRecord.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveSynthesisRecord';
-    description: 'Marks an API synthesis record as approved for downstream fill-finish processing.';
+    description: 'Approves an API synthesis record for downstream fill-finish use, setting isApproved to true.';
     displayName: 'Approve Synthesis Record';
     modifiedEntities: {
       ApiSynthesisRecord: {

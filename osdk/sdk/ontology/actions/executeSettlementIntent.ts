@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace executeSettlementIntent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     counterpartyName: {
       displayName: 'CounterpartyName';
       multiplicity: false;
@@ -50,20 +56,26 @@ export namespace executeSettlementIntent {
     intentDate: {
       displayName: 'IntentDate';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    intentId: {
-      displayName: 'IntentId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    isSettled: {
-      displayName: 'IsSettled';
+    isExecuted: {
+      displayName: 'IsExecuted';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     settlementAmount: {
       displayName: 'SettlementAmount';
@@ -86,9 +98,11 @@ export namespace executeSettlementIntent {
   };
 
   /**
-   * Executes a pending settlement intent for a pharmaceutical supply chain transaction.
+   * Executes a settlement intent for a completed supply chain transaction, setting isExecuted to true.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly counterpartyName: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -101,11 +115,13 @@ export namespace executeSettlementIntent {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly intentDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly intentDate: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly intentId: ActionParam.PrimitiveType<'string'>;
+    readonly isExecuted?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isSettled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly settlementAmount: ActionParam.PrimitiveType<'double'>;
 
@@ -117,7 +133,7 @@ export namespace executeSettlementIntent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Executes a pending settlement intent for a pharmaceutical supply chain transaction.
+     * Executes a settlement intent for a completed supply chain transaction, setting isExecuted to true.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: executeSettlementIntent.Params,
@@ -132,21 +148,23 @@ export namespace executeSettlementIntent {
 }
 
 /**
- * Executes a pending settlement intent for a pharmaceutical supply chain transaction.
+ * Executes a settlement intent for a completed supply chain transaction, setting isExecuted to true.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} counterpartyName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [intentDate]
- * @param {ActionParam.PrimitiveType<"string">} intentId
- * @param {ActionParam.PrimitiveType<"boolean">} [isSettled]
+ * @param {ActionParam.PrimitiveType<"timestamp">} intentDate
+ * @param {ActionParam.PrimitiveType<"boolean">} [isExecuted]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} settlementAmount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +172,7 @@ export namespace executeSettlementIntent {
 export interface executeSettlementIntent extends ActionDefinition<executeSettlementIntent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'executeSettlementIntent';
-    description: 'Executes a pending settlement intent for a pharmaceutical supply chain transaction.';
+    description: 'Executes a settlement intent for a completed supply chain transaction, setting isExecuted to true.';
     displayName: 'Execute Settlement Intent';
     modifiedEntities: {
       SettlementIntent: {

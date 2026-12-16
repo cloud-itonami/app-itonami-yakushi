@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-yakushi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,24 @@ export const objApiSynthesisRecord = defineObject({
   apiName: "ApiSynthesisRecord",
   displayName: "API Synthesis Record",
   pluralDisplayName: "API Synthesis Records",
-  description: "Represents a single active pharmaceutical ingredient (API) synthesis run tracked through the yakushi R&D pipeline.",
+  description: "Represents a single API synthesis run for a compound in the Yakushi catalog, tracking reagent inputs, yield, and purity.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     compoundCode: str(),
-    dosageForm: str(),
     yieldPercent: dbl(),
     purityPercent: dbl(),
     synthesisDate: ts(),
     isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,7 +155,7 @@ export const objRawMaterialLot = defineObject({
   apiName: "RawMaterialLot",
   displayName: "Raw Material Lot",
   pluralDisplayName: "Raw Material Lots",
-  description: "Tracks a single lot of raw material through intake, testing, and release into the synthesis pipeline.",
+  description: "Tracks a single lot of raw material or API precursor through receipt, testing, and release for synthesis.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -118,12 +164,15 @@ export const objRawMaterialLot = defineObject({
     lotNumber: str(),
     supplierName: str(),
     quantityGrams: dbl(),
-    intakeDate: ts(),
-    qcPassed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receivedDate: ts(),
+    isReleased: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,21 +182,24 @@ export const objFillFinishBatch = defineObject({
   apiName: "FillFinishBatch",
   displayName: "Fill-Finish Batch",
   pluralDisplayName: "Fill-Finish Batchs",
-  description: "Represents a sterile fill-finish batch produced from a completed API synthesis record.",
+  description: "Represents a sterile fill-finish batch produced from a released API synthesis record.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     batchNumber: str(),
-    containerType: str(),
+    dosageForm: str(),
     fillVolumeMl: dbl(),
     fillDate: ts(),
-    isSterile: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isCertified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,21 +209,23 @@ export const objQcReleaseAttestation = defineObject({
   apiName: "QcReleaseAttestation",
   displayName: "QC Release Attestation",
   pluralDisplayName: "QC Release Attestations",
-  description: "Quality control release attestation certifying that a fill-finish batch meets pharmaceutical specifications.",
+  description: "Quality control release attestation for a fill-finish batch or raw material lot, documenting test results and release decision.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    attestationId: str(),
-    testerName: str(),
-    testDate: ts(),
-    passed: bool(),
-    shelfLifeMonths: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    testResultSummary: str(),
+    releaseDecision: str(),
+    signedDate: ts(),
+    isSigned: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,21 +235,23 @@ export const objAdverseEventReport = defineObject({
   apiName: "AdverseEventReport",
   displayName: "Adverse Event Report",
   pluralDisplayName: "Adverse Event Reports",
-  description: "Records an adverse event associated with a pharmaceutical product lot for regulatory and safety tracking.",
+  description: "Tracks reported adverse events associated with a pharmaceutical product or batch.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    reportId: str(),
-    eventSeverity: str(),
-    reportDate: ts(),
-    affectedLotCount: int(),
+    eventDescription: str(),
+    severityLevel: int(),
+    reportedDate: ts(),
     isResolved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,21 +261,23 @@ export const objSettlementIntent = defineObject({
   apiName: "SettlementIntent",
   displayName: "Settlement Intent",
   pluralDisplayName: "Settlement Intents",
-  description: "Tracks a settlement intent record for inter-actor pharmaceutical supply chain transactions.",
+  description: "Represents a financial settlement intent for a completed pharmaceutical supply chain transaction.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    intentId: str(),
-    counterpartyName: str(),
     settlementAmount: dbl(),
+    counterpartyName: str(),
     intentDate: ts(),
-    isSettled: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isExecuted: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -248,10 +306,33 @@ export const linkSynthesisUsesRawMaterial = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSynthesisProducesFillBatch = defineLink({
-  apiName: "synthesisProducesFillBatch",
+export const linkFillFinishUsesSynthesis = defineLink({
+  apiName: "fillFinishUsesSynthesis",
   one: {
+    object: objFillFinishBatch,
+    metadata: {
+      apiName: "apiSynthesisRecords",
+      displayName: "apiSynthesisRecords",
+      pluralDisplayName: "apiSynthesisRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objApiSynthesisRecord,
+    metadata: {
+      apiName: "fillFinishBatches",
+      displayName: "fillFinishBatches",
+      pluralDisplayName: "fillFinishBatches",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkQcAttestsToBatch = defineLink({
+  apiName: "qcAttestsToBatch",
+  one: {
+    object: objQcReleaseAttestation,
     metadata: {
       apiName: "fillFinishBatches",
       displayName: "fillFinishBatches",
@@ -262,41 +343,27 @@ export const linkSynthesisProducesFillBatch = defineLink({
   toMany: {
     object: objFillFinishBatch,
     metadata: {
-      apiName: "synthesisRecord",
-      displayName: "synthesisRecord",
-      pluralDisplayName: "synthesisRecord",
+      apiName: "qcReleaseAttestations",
+      displayName: "qcReleaseAttestations",
+      pluralDisplayName: "qcReleaseAttestations",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkFillBatchCertifiedByQc = defineLink({
-  apiName: "fillBatchCertifiedByQc",
+export const linkAdverseEventLinkedToBatch = defineLink({
+  apiName: "adverseEventLinkedToBatch",
   one: {
-    object: objFillFinishBatch,
+    object: objAdverseEventReport,
     metadata: {
-      apiName: "qcAttestations",
-      displayName: "qcAttestations",
-      pluralDisplayName: "qcAttestations",
+      apiName: "fillFinishBatches",
+      displayName: "fillFinishBatches",
+      pluralDisplayName: "fillFinishBatches",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objQcReleaseAttestation,
-    metadata: {
-      apiName: "fillFinishBatch",
-      displayName: "fillFinishBatch",
-      pluralDisplayName: "fillFinishBatch",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkFillBatchSubjectToAdverseEvent = defineLink({
-  apiName: "fillBatchSubjectToAdverseEvent",
-  one: {
     object: objFillFinishBatch,
     metadata: {
       apiName: "adverseEventReports",
@@ -305,22 +372,22 @@ export const linkFillBatchSubjectToAdverseEvent = defineLink({
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objAdverseEventReport,
-    metadata: {
-      apiName: "fillFinishBatch",
-      displayName: "fillFinishBatch",
-      pluralDisplayName: "fillFinishBatch",
-      visibility: "NORMAL",
-    },
-  },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkQcAttestationTriggersSettlement = defineLink({
-  apiName: "qcAttestationTriggersSettlement",
+export const linkSettlementCoversBatch = defineLink({
+  apiName: "settlementCoversBatch",
   one: {
-    object: objQcReleaseAttestation,
+    object: objSettlementIntent,
+    metadata: {
+      apiName: "fillFinishBatches",
+      displayName: "fillFinishBatches",
+      pluralDisplayName: "fillFinishBatches",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFillFinishBatch,
     metadata: {
       apiName: "settlementIntents",
       displayName: "settlementIntents",
@@ -328,29 +395,66 @@ export const linkQcAttestationTriggersSettlement = defineLink({
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objSettlementIntent,
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "yakushiPharmaRdToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "qcAttestation",
-      displayName: "qcAttestation",
-      pluralDisplayName: "qcAttestation",
+      apiName: "yakushiPharmaRdGovernedRecords",
+      displayName: "yakushiPharmaRdGovernedRecords",
+      pluralDisplayName: "yakushiPharmaRdGovernedRecords",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  toMany: {
+    object: objApiSynthesisRecord,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "yakushiPharmaRdToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "yakushiPharmaRdDomainItems",
+      displayName: "yakushiPharmaRdDomainItems",
+      pluralDisplayName: "yakushiPharmaRdDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objApiSynthesisRecord,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionApproveSynthesisRecord = defineCreateObjectAction({
   objectType: objApiSynthesisRecord,
   apiName: "approve-synthesis-record",
   displayName: "Approve Synthesis Record",
-  description: "Marks an API synthesis record as approved for downstream fill-finish processing.",
+  description: "Approves an API synthesis record for downstream fill-finish use, setting isApproved to true.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     compoundCode: reqStr(),
-    dosageForm: reqStr(),
     yieldPercent: reqDbl(),
+    purityPercent: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -363,7 +467,7 @@ export const actionReleaseRawMaterialLot = defineCreateObjectAction({
   objectType: objRawMaterialLot,
   apiName: "release-raw-material-lot",
   displayName: "Release Raw Material Lot",
-  description: "Releases a raw material lot from incoming QC into available inventory for synthesis.",
+  description: "Releases a raw material lot for synthesis use after QC verification, setting isReleased to true.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -382,12 +486,12 @@ export const actionCertifyFillFinishBatch = defineCreateObjectAction({
   objectType: objFillFinishBatch,
   apiName: "certify-fill-finish-batch",
   displayName: "Certify Fill-Finish Batch",
-  description: "Initiates QC certification for a completed fill-finish batch.",
+  description: "Certifies a fill-finish batch as complete and ready for QC review, setting isCertified to true.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     batchNumber: reqStr(),
-    containerType: reqStr(),
+    dosageForm: reqStr(),
     fillVolumeMl: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -401,13 +505,13 @@ export const actionSignQcReleaseAttestation = defineCreateObjectAction({
   objectType: objQcReleaseAttestation,
   apiName: "sign-qc-release-attestation",
   displayName: "Sign QC Release Attestation",
-  description: "Applies a formal QC release signature to an attestation record.",
+  description: "Formally signs a QC release attestation, recording the signedDate and setting isSigned to true.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    attestationId: reqStr(),
-    testerName: reqStr(),
-    testDate: reqTs(),
+    testResultSummary: reqStr(),
+    releaseDecision: reqStr(),
+    signedDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -420,13 +524,13 @@ export const actionResolveAdverseEvent = defineCreateObjectAction({
   objectType: objAdverseEventReport,
   apiName: "resolve-adverse-event",
   displayName: "Resolve Adverse Event",
-  description: "Marks an adverse event report as resolved after corrective action completion.",
+  description: "Marks an adverse event report as resolved after investigation and corrective action completion.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    reportId: reqStr(),
-    eventSeverity: reqStr(),
-    reportDate: reqTs(),
+    eventDescription: reqStr(),
+    severityLevel: reqInt(),
+    reportedDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -439,13 +543,13 @@ export const actionExecuteSettlementIntent = defineCreateObjectAction({
   objectType: objSettlementIntent,
   apiName: "execute-settlement-intent",
   displayName: "Execute Settlement Intent",
-  description: "Executes a pending settlement intent for a pharmaceutical supply chain transaction.",
+  description: "Executes a settlement intent for a completed supply chain transaction, setting isExecuted to true.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    intentId: reqStr(),
-    counterpartyName: reqStr(),
     settlementAmount: reqDbl(),
+    counterpartyName: reqStr(),
+    intentDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

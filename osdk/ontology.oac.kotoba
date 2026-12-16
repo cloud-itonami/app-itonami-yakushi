@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-yakushi")
   (:iri-base "https://itonami.cloud/ns/yakushi-pharma-rd#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :yakushi-pharma-rd/ApiSynthesisRecord
     (:extends [:kotoba/Resource])
-    (:implements [:yakushi-pharma-rd/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yakushi-pharma-rd/entityId)
-    (:required [:yakushi-pharma-rd/entityId :yakushi-pharma-rd/compoundCode :yakushi-pharma-rd/dosageForm :yakushi-pharma-rd/yieldPercent :yakushi-pharma-rd/purityPercent :yakushi-pharma-rd/synthesisDate :yakushi-pharma-rd/isApproved])
-    (:invariant "A synthesis record cannot be approved unless yieldPercent and purityPercent are both above configured thresholds.")
-    (:meaning "Attestation gate for API synthesis completion and purity verification"))
+    (:required [:yakushi-pharma-rd/entityId :yakushi-pharma-rd/compoundCode :yakushi-pharma-rd/yieldPercent :yakushi-pharma-rd/purityPercent :yakushi-pharma-rd/synthesisDate :yakushi-pharma-rd/isApproved])
+    (:invariant "A FillFinishBatch may only reference ApiSynthesisRecords where isApproved is true.")
+    (:meaning "Enforces that only approved ApiSynthesisRecords may feed into FillFinishBatch creation."))
 
   (class :yakushi-pharma-rd/RawMaterialLot
     (:extends [:kotoba/Resource])
-    (:implements [:yakushi-pharma-rd/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yakushi-pharma-rd/entityId)
-    (:required [:yakushi-pharma-rd/entityId :yakushi-pharma-rd/lotNumber :yakushi-pharma-rd/supplierName :yakushi-pharma-rd/quantityGrams :yakushi-pharma-rd/intakeDate :yakushi-pharma-rd/qcPassed])
-    (:invariant "A raw material lot cannot be released for synthesis unless qcPassed is true and intakeDate is set.")
-    (:meaning "Attestation gate for raw material lot intake and incoming QC"))
+    (:required [:yakushi-pharma-rd/entityId :yakushi-pharma-rd/lotNumber :yakushi-pharma-rd/supplierName :yakushi-pharma-rd/quantityGrams :yakushi-pharma-rd/receivedDate :yakushi-pharma-rd/isReleased])
+    (:invariant "An ApiSynthesisRecord may only consume RawMaterialLots where isReleased is true.")
+    (:meaning "Ensures raw materials are QC-verified before synthesis consumption."))
 
   (class :yakushi-pharma-rd/FillFinishBatch
     (:extends [:kotoba/Resource])
-    (:implements [:yakushi-pharma-rd/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yakushi-pharma-rd/entityId)
-    (:required [:yakushi-pharma-rd/entityId :yakushi-pharma-rd/batchNumber :yakushi-pharma-rd/containerType :yakushi-pharma-rd/fillVolumeMl :yakushi-pharma-rd/fillDate :yakushi-pharma-rd/isSterile])
-    (:invariant "A fill-finish batch cannot be certified unless isSterile is true and fillDate is set.")
-    (:meaning "Attestation gate for sterile fill-finish batch completion"))
+    (:required [:yakushi-pharma-rd/entityId :yakushi-pharma-rd/batchNumber :yakushi-pharma-rd/dosageForm :yakushi-pharma-rd/fillVolumeMl :yakushi-pharma-rd/fillDate :yakushi-pharma-rd/isCertified])
+    (:invariant "A QcReleaseAttestation must have isSigned set to true before its linked FillFinishBatch may proceed to settlement.")
+    (:meaning "Maintains the integrity of the QC attestation lifecycle from draft to signed."))
 
   (class :yakushi-pharma-rd/QcReleaseAttestation
     (:extends [:kotoba/Resource])
-    (:implements [:yakushi-pharma-rd/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yakushi-pharma-rd/entityId)
-    (:required [:yakushi-pharma-rd/entityId :yakushi-pharma-rd/attestationId :yakushi-pharma-rd/testerName :yakushi-pharma-rd/testDate :yakushi-pharma-rd/passed :yakushi-pharma-rd/shelfLifeMonths])
-    (:invariant "A QC release attestation cannot be signed unless passed is true and testerName is non-empty.")
-    (:meaning "Attestation gate for quality control release of pharmaceutical batches"))
+    (:required [:yakushi-pharma-rd/entityId :yakushi-pharma-rd/testResultSummary :yakushi-pharma-rd/releaseDecision :yakushi-pharma-rd/signedDate :yakushi-pharma-rd/isSigned])
+    (:invariant "An AdverseEventReport with severityLevel >= 3 must be resolved before the linked FillFinishBatch can be used for settlement.")
+    (:meaning "Governs the resolution lifecycle of adverse events tied to pharmaceutical batches."))
 
   (class :yakushi-pharma-rd/AdverseEventReport
     (:extends [:kotoba/Resource])
-    (:implements [:yakushi-pharma-rd/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yakushi-pharma-rd/entityId)
-    (:required [:yakushi-pharma-rd/entityId :yakushi-pharma-rd/reportId :yakushi-pharma-rd/eventSeverity :yakushi-pharma-rd/reportDate :yakushi-pharma-rd/affectedLotCount :yakushi-pharma-rd/isResolved])
-    (:invariant "A settlement intent cannot be executed unless it is linked to a passed QcReleaseAttestation.")
-    (:meaning "Attestation gate for pharmaceutical supply chain settlement execution"))
+    (:required [:yakushi-pharma-rd/entityId :yakushi-pharma-rd/eventDescription :yakushi-pharma-rd/severityLevel :yakushi-pharma-rd/reportedDate :yakushi-pharma-rd/isResolved])
+    (:invariant "A SettlementIntent may only be executed when all linked FillFinishBatches have isCertified true and all linked QcReleaseAttestations have is")
+    (:meaning "Ensures settlement intents are only executed against fully certified and attested batches."))
 
   (class :yakushi-pharma-rd/SettlementIntent
     (:extends [:kotoba/Resource])
-    (:implements [:yakushi-pharma-rd/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :yakushi-pharma-rd/entityId)
-    (:required [:yakushi-pharma-rd/entityId :yakushi-pharma-rd/intentId :yakushi-pharma-rd/counterpartyName :yakushi-pharma-rd/settlementAmount :yakushi-pharma-rd/intentDate :yakushi-pharma-rd/isSettled])
-    (:invariant "An adverse event report cannot be resolved unless isResolved is true and affectedLotCount is greater than zero.")
-    (:meaning "Attestation gate for adverse event resolution and regulatory closure"))
+    (:required [:yakushi-pharma-rd/entityId :yakushi-pharma-rd/settlementAmount :yakushi-pharma-rd/counterpartyName :yakushi-pharma-rd/intentDate :yakushi-pharma-rd/isExecuted])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Represents a financial settlement intent for a completed pharmaceutical supply chain transaction."))
 
   (relation :yakushi-pharma-rd/synthesisUsesRawMaterial
     (:from :yakushi-pharma-rd/ApiSynthesisRecord)
     (:to :yakushi-pharma-rd/RawMaterialLot)
     (:foreign-key :yakushi-pharma-rd/entityId))
 
-  (relation :yakushi-pharma-rd/synthesisProducesFillBatch
-    (:from :yakushi-pharma-rd/ApiSynthesisRecord)
+  (relation :yakushi-pharma-rd/fillFinishUsesSynthesis
+    (:from :yakushi-pharma-rd/FillFinishBatch)
+    (:to :yakushi-pharma-rd/ApiSynthesisRecord)
+    (:foreign-key :yakushi-pharma-rd/entityId))
+
+  (relation :yakushi-pharma-rd/qcAttestsToBatch
+    (:from :yakushi-pharma-rd/QcReleaseAttestation)
     (:to :yakushi-pharma-rd/FillFinishBatch)
     (:foreign-key :yakushi-pharma-rd/entityId))
 
-  (relation :yakushi-pharma-rd/fillBatchCertifiedByQc
-    (:from :yakushi-pharma-rd/FillFinishBatch)
-    (:to :yakushi-pharma-rd/QcReleaseAttestation)
+  (relation :yakushi-pharma-rd/adverseEventLinkedToBatch
+    (:from :yakushi-pharma-rd/AdverseEventReport)
+    (:to :yakushi-pharma-rd/FillFinishBatch)
     (:foreign-key :yakushi-pharma-rd/entityId))
 
-  (relation :yakushi-pharma-rd/fillBatchSubjectToAdverseEvent
-    (:from :yakushi-pharma-rd/FillFinishBatch)
-    (:to :yakushi-pharma-rd/AdverseEventReport)
+  (relation :yakushi-pharma-rd/settlementCoversBatch
+    (:from :yakushi-pharma-rd/SettlementIntent)
+    (:to :yakushi-pharma-rd/FillFinishBatch)
     (:foreign-key :yakushi-pharma-rd/entityId))
 
-  (relation :yakushi-pharma-rd/qcAttestationTriggersSettlement
-    (:from :yakushi-pharma-rd/QcReleaseAttestation)
-    (:to :yakushi-pharma-rd/SettlementIntent)
-    (:foreign-key :yakushi-pharma-rd/entityId))
+  (cross-relation :yakushi-pharma-rd/yakushiPharmaRdToRepositoryAnchor
+    (:from :yakushi-pharma-rd/ApiSynthesisRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :yakushi-pharma-rd/repositoryAnchorId))
+
+  (cross-relation :yakushi-pharma-rd/yakushiPharmaRdToCanonicalParent
+    (:from :yakushi-pharma-rd/ApiSynthesisRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :yakushi-pharma-rd/canonicalTargetId))
 
   (action :yakushi-pharma-rd/approve-synthesis-record
     (:target :yakushi-pharma-rd/ApiSynthesisRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks an API synthesis record as approved for downstream fill-finish processing."))
+    (:meaning "Approves an API synthesis record for downstream fill-finish use, setting isApproved to true."))
 
   (action :yakushi-pharma-rd/release-raw-material-lot
     (:target :yakushi-pharma-rd/RawMaterialLot)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Releases a raw material lot from incoming QC into available inventory for synthesis."))
+    (:meaning "Releases a raw material lot for synthesis use after QC verification, setting isReleased to true."))
 
   (action :yakushi-pharma-rd/certify-fill-finish-batch
     (:target :yakushi-pharma-rd/FillFinishBatch)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates QC certification for a completed fill-finish batch."))
+    (:meaning "Certifies a fill-finish batch as complete and ready for QC review, setting isCertified to true."))
 
   (action :yakushi-pharma-rd/sign-qc-release-attestation
     (:target :yakushi-pharma-rd/QcReleaseAttestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Applies a formal QC release signature to an attestation record."))
+    (:meaning "Formally signs a QC release attestation, recording the signedDate and setting isSigned to true."))
 
   (action :yakushi-pharma-rd/resolve-adverse-event
     (:target :yakushi-pharma-rd/AdverseEventReport)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks an adverse event report as resolved after corrective action completion."))
+    (:meaning "Marks an adverse event report as resolved after investigation and corrective action completion."))
 
   (action :yakushi-pharma-rd/execute-settlement-intent
     (:target :yakushi-pharma-rd/SettlementIntent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Executes a pending settlement intent for a pharmaceutical supply chain transaction."))
+    (:meaning "Executes a settlement intent for a completed supply chain transaction, setting isExecuted to true."))
 
 )

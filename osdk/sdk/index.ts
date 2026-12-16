@@ -15,6 +15,8 @@ export {
   AdverseEventReport,
   ApiSynthesisRecord,
   FillFinishBatch,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   QcReleaseAttestation,
   RawMaterialLot,
   SettlementIntent,

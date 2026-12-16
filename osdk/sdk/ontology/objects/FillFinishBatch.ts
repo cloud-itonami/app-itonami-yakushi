@@ -4,6 +4,7 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ApiSynthesisRecord } from './ApiSynthesisRecord.js';
 import type { QcReleaseAttestation } from './QcReleaseAttestation.js';
 import type { AdverseEventReport } from './AdverseEventReport.js';
+import type { SettlementIntent } from './SettlementIntent.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,22 +21,26 @@ import type {
 export namespace FillFinishBatch {
   export type PropertyKeys =
     | 'batchNumber'
-    | 'containerType'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'dosageForm'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'fillDate'
     | 'fillVolumeMl'
     | 'governanceStatus'
-    | 'isSterile'
+    | 'isCertified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly adverseEventReports: AdverseEventReport.ObjectSet;
-    readonly qcAttestations: QcReleaseAttestation.ObjectSet;
-    readonly synthesisRecord: $SingleLinkAccessor<ApiSynthesisRecord>;
+    readonly adverseEventReports: $SingleLinkAccessor<AdverseEventReport>;
+    readonly apiSynthesisRecords: ApiSynthesisRecord.ObjectSet;
+    readonly qcReleaseAttestations: $SingleLinkAccessor<QcReleaseAttestation>;
+    readonly settlementIntents: $SingleLinkAccessor<SettlementIntent>;
   }
 
   export interface Props {
@@ -48,15 +53,21 @@ export namespace FillFinishBatch {
     /**
      *   property status: active
      *
-     *   display name: 'ContainerType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly containerType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DosageForm'
+     */
+    readonly dosageForm: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,9 +107,21 @@ export namespace FillFinishBatch {
     /**
      *   property status: active
      *
-     *   display name: 'IsSterile'
+     *   display name: 'IsCertified'
      */
-    readonly isSterile: $PropType['boolean'] | undefined;
+    readonly isCertified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +164,7 @@ export interface FillFinishBatch extends $ObjectTypeDefinition {
     strictProps: FillFinishBatch.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FillFinishBatch';
-    description: 'Represents a sterile fill-finish batch produced from a completed API synthesis record.';
+    description: 'Represents a sterile fill-finish batch produced from a released API synthesis record.';
     displayName: 'Fill-Finish Batch';
     icon: {
       type: 'blueprint';
@@ -150,15 +173,16 @@ export interface FillFinishBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      adverseEventReports: $ObjectMetadata.Link<AdverseEventReport, true>;
-      qcAttestations: $ObjectMetadata.Link<QcReleaseAttestation, true>;
-      synthesisRecord: $ObjectMetadata.Link<ApiSynthesisRecord, false>;
+      adverseEventReports: $ObjectMetadata.Link<AdverseEventReport, false>;
+      apiSynthesisRecords: $ObjectMetadata.Link<ApiSynthesisRecord, true>;
+      qcReleaseAttestations: $ObjectMetadata.Link<QcReleaseAttestation, false>;
+      settlementIntents: $ObjectMetadata.Link<SettlementIntent, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -173,15 +197,21 @@ export interface FillFinishBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContainerType'
+       *   display name: 'CanonicalTargetId'
        */
-      containerType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DosageForm'
+       */
+      dosageForm: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,9 +251,21 @@ export interface FillFinishBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSterile'
+       *   display name: 'IsCertified'
        */
-      isSterile: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -17,10 +17,10 @@ export namespace certifyFillFinishBatch {
       nullable: false;
       type: 'string';
     };
-    containerType: {
-      displayName: 'ContainerType';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -28,6 +28,12 @@ export namespace certifyFillFinishBatch {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    dosageForm: {
+      displayName: 'DosageForm';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -65,11 +71,23 @@ export namespace certifyFillFinishBatch {
       nullable: false;
       type: 'string';
     };
-    isSterile: {
-      displayName: 'IsSterile';
+    isCertified: {
+      displayName: 'IsCertified';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +104,16 @@ export namespace certifyFillFinishBatch {
   };
 
   /**
-   * Initiates QC certification for a completed fill-finish batch.
+   * Certifies a fill-finish batch as complete and ready for QC review, setting isCertified to true.
    */
   export interface Params {
     readonly batchNumber: ActionParam.PrimitiveType<'string'>;
 
-    readonly containerType: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly dosageForm: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,7 +127,11 @@ export namespace certifyFillFinishBatch {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSterile?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isCertified?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace certifyFillFinishBatch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates QC certification for a completed fill-finish batch.
+     * Certifies a fill-finish batch as complete and ready for QC review, setting isCertified to true.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: certifyFillFinishBatch.Params,
@@ -132,29 +156,32 @@ export namespace certifyFillFinishBatch {
 }
 
 /**
- * Initiates QC certification for a completed fill-finish batch.
+ * Certifies a fill-finish batch as complete and ready for QC review, setting isCertified to true.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} batchNumber
- * @param {ActionParam.PrimitiveType<"string">} containerType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} dosageForm
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"timestamp">} [fillDate]
  * @param {ActionParam.PrimitiveType<"double">} fillVolumeMl
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSterile]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCertified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface certifyFillFinishBatch extends ActionDefinition<certifyFillFinishBatch.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'certifyFillFinishBatch';
-    description: 'Initiates QC certification for a completed fill-finish batch.';
+    description: 'Certifies a fill-finish batch as complete and ready for QC review, setting isCertified to true.';
     displayName: 'Certify Fill-Finish Batch';
     modifiedEntities: {
       FillFinishBatch: {
